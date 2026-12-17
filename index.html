@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Cache: expiração, remoção e dado vencido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span>Projeto pessoal de estudo</span>
+    <h1>Laboratório de Cache</h1>
+    <p class="sub">Expiração por tempo, remoção do item menos usado recentemente e dado vencido servido enquanto atualiza em segundo plano. A lógica desta página segue a mesma regra de <code>src/cache.js</code>, coberta por 12 testes automatizados.</p>
+  </header>
+
+  <section class="cartao">
+    <span class="rotulo">Simule uma sequência de pedidos</span>
+    <div class="form-grade">
+      <label>Chaves pedidas, separadas por vírgula
+        <input type="text" id="sequencia" value="produto:1, produto:2, produto:1, produto:3, produto:1, produto:4, produto:2">
+      </label>
+      <label>Capacidade do cache: <span class="valor" id="capacidade-valor">3 itens</span>
+        <input type="range" id="capacidade" min="1" max="8" step="1" value="3">
+      </label>
+    </div>
+    <div class="log" id="passos" aria-live="polite"></div>
+    <p class="resumo" id="resumo-sequencia"></p>
+  </section>
+
+  <section class="cartao">
+    <span class="rotulo">Dado vencido: servir, atualizar ou buscar na origem</span>
+    <div class="form-grade">
+      <label>Idade do dado: <span class="valor" id="idade-valor">12 segundos</span>
+        <input type="range" id="idade" min="0" max="40" step="1" value="12">
+      </label>
+      <label>Tempo de vida: <span class="valor" id="ttl-valor">10 segundos</span>
+        <input type="range" id="ttl" min="1" max="30" step="1" value="10">
+      </label>
+      <label>Janela de tolerância ao vencido: <span class="valor" id="janela-valor">5 segundos</span>
+        <input type="range" id="janela" min="0" max="20" step="1" value="5">
+      </label>
+    </div>
+    <p class="resumo" id="decisao" aria-live="polite"></p>
+  </section>
+
+  <section class="cartao">
+    <span class="rotulo">Quanto o cache evita de consulta à origem</span>
+    <div class="form-grade">
+      <label>Pedidos por minuto: <span class="valor" id="pedidos-valor">100</span>
+        <input type="range" id="pedidos" min="10" max="1000" step="10" value="100">
+      </label>
+      <label>Taxa de acerto: <span class="valor" id="taxa-valor">80%</span>
+        <input type="range" id="taxa" min="0" max="100" step="5" value="80">
+      </label>
+      <label>Custo de cada consulta à origem: <span class="valor" id="custo-valor">50 milissegundos</span>
+        <input type="range" id="custo" min="5" max="500" step="5" value="50">
+      </label>
+    </div>
+    <p class="resumo" id="economia" aria-live="polite"></p>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>Chave com cliente na frente</h2>
+      <p>Em sistema com vários clientes, a chave começa pelo cliente. Sem isso, um cliente pode receber dado guardado de outro.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Expiração é decisão de produto</h2>
+      <p>Tempo de vida curto protege a informação atualizada. Tempo longo alivia a origem. O equilíbrio depende do quanto o dado pode envelhecer.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Invalidar na escrita</h2>
+      <p>Quando o dado muda, apagar a chave na hora evita esperar a expiração com informação antiga na tela.</p>
+    </article>
+  </section>
+
+  <p class="rodape">Código e testes no <a href="https://github.com/LowM1nt/cache-strategy-lab">repositório do GitHub</a>. Os valores desta página são ilustrativos, para estudo.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
