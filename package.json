@@ -1,0 +1,1 @@
+{"description":"Laboratório interativo de cache: expiração por tempo, remoção do item menos usado e dado vencido com atualização em segundo plano.","name":"cache-strategy-lab","private":true,"scripts":{"test":"node --test tests/cache.test.js"},"type":"module","version":"1.0.0"}
